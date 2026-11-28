@@ -1,0 +1,6 @@
+# REPPO R2 Factory Test Partition Table
+# Flash 16MB (0x1000000). Factory test binary typically < 3 MB.
+# Name,     Type, SubType,   Offset,   Size
+nvs,        data, nvs,       0x9000,   0x4000
+phy_init,   data, phy,       0xf000,   0x1000
+factory,    app,  factory,   0x10000,  0x300000

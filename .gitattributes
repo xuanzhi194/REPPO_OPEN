@@ -1,0 +1,10 @@
+# Preserve the supplied hardware drawings, netlists and GUI design assets byte-for-byte.
+*.png binary
+*.jpg binary
+*.gif binary
+*.tel -text
+*.guiguider -text
+*.ttf binary
+*.otf binary
+*.woff binary
+*.bin binary

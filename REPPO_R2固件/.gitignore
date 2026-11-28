@@ -1,0 +1,18 @@
+build/
+.vscode/
+sdkconfig.old
+components/BSP/ai_chat/ai_chat_secrets.h
+
+# OS-specific junk files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Voice device token (copy main/voice_secrets.example.h)
+main/voice_secrets.h
+
+# Local service keys, caches and simulator output
+.env
+.env.*
+!.env.example
+web-simulator/dist/

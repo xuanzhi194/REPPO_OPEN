@@ -1,0 +1,12 @@
+REPPO R2 — Copyright 2026 purazone
+
+purazone licenses its original contributions by type:
+
+  Firmware and independently authored GUI code     Apache-2.0
+  Original GUI artwork and documentation text     CC-BY-4.0
+  Original hardware designs and schematic exports CERN-OHL-W-2.0
+
+See LICENSES/README.md for the scope of each grant and LICENSES/ for
+the complete license texts. Third-party material, including NXP GUI
+Guider components and font data, retains its respective license.
+Font attribution and redistribution notices are in LICENSES/fonts/.

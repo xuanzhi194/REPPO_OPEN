@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="REPPO 原始 LVGL 界面的浏览器交互模拟器">
+  <title>REPPO · UI Studio</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="device.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-mark">r<span>·</span></span><strong>REPPO <span>UI Studio</span></strong></a>
+    <div class="top-status"><span class="dot" id="runtimeDot"></span><span id="runtimeStatus">正在加载运行时</span><span class="divider"></span><span>LVGL 8.3.11</span></div>
+    <button id="restart" class="button subtle" title="重启当前模拟实例">↻ <span>重启模拟器</span></button>
+  </header>
+  <div class="workspace">
+    <aside class="pages-panel">
+      <div class="panel-heading">页面 <span id="pageCount">18</span></div>
+      <div class="search-wrap"><span>⌕</span><input id="pageSearch" placeholder="查找页面" aria-label="查找页面"></div>
+      <nav id="pages" aria-label="UI 页面"></nav>
+      <div class="sidebar-bottom"><span class="tiny-dot"></span>来自你的 ui_custom 工程<br><small>共享 C 页面 · 原始图片与字体</small></div>
+    </aside>
+    <main>
+      <div class="stage-heading"><div><div class="eyebrow">LIVE PREVIEW</div><h1 id="screenTitle">启动动画</h1></div><div class="resolution">320 × 170 <span>原生分辨率</span></div></div>
+      <section class="stage" aria-label="设备预览区域">
+        <div class="stage-grid"></div>
+        <div class="device">
+          <div class="device-left">
+          <div class="display-wrap" id="displayWrap">
+            <canvas id="display" width="320" height="170" tabindex="0" aria-label="可交互设备屏幕"></canvas>
+            <div id="selectionOutline" aria-hidden="true"></div>
+            <div id="loading"><div class="spinner"></div><strong id="loadingTitle">正在启动设备</strong><span id="loadingDetail">加载原始 UI、图片与字体…</span></div>
+          </div>
+          <div class="light-panel"><span class="hourglass" aria-hidden="true">⌛</span><div id="ledBar" class="led-strip" role="img" aria-label="10 颗灯珠组成的流水灯"></div></div>
+          </div>
+          <div class="device-right">
+            <button id="rotary" class="knob" aria-label="按下旋钮" title="点击确认；滚轮或拖动旋转"><span class="knob-indicator"></span></button>
+            <div class="rotary-helpers"><button data-turn="-1" aria-label="旋钮向左" title="逆时针 / 上一项">↶</button><span>转动 · 按下</span><button data-turn="1" aria-label="旋钮向右" title="顺时针 / 下一项">↷</button></div>
+            <div class="device-motto">No one is perfect</div>
+          </div>
+        </div>
+        <div class="interaction-hint">旋钮滚轮 / 拖动旋转 · 点击确认 · <kbd>←</kbd><kbd>→</kbd> 切换焦点</div>
+      </section>
+      <div class="preview-toolbar">
+        <div class="toolbar-group"><button id="pause" class="button" disabled>Ⅱ 暂停</button><select id="speed" aria-label="运行速度"><option value="1">1× 实时</option><option value="2">2× 加速</option><option value="5">5× 加速</option><option value="10">10× 加速</option></select><button id="advance" class="button subtle" disabled>+10 秒</button></div>
+        <div class="toolbar-group"><button id="home" class="button subtle" disabled>⌂ 主页</button><button id="screenshot" class="button subtle" disabled>↓ 截图</button></div>
+      </div>
+      <div class="metrics"><div><span>模拟运行时间</span><strong id="uptime">00:00</strong></div><div><span>待办 / 已完成</span><strong id="todoMetric">6 <em>/</em> 2</strong></div><div><span>当前计时器</span><strong id="timerMetric">00:00:00</strong></div><div><span>运行方式</span><strong class="small-value">原始 C → WebAssembly</strong></div></div>
+      <section class="guide-card"><div class="guide-icon">↗</div><div><strong>像真机一样试一遍</strong><p>从主页进入待办、专注、扭蛋或游戏。页面左侧可以直接跳转，右侧可以检查控件和注入模拟数据。</p><small>UI、动画和已接入的业务逻辑持续运行。Wi-Fi、BLE、IMU 等使用模拟输入；无需连接 ESP32。</small></div></section>
+      <div class="keyboard-help"><span><kbd>Tab</kbd> 下一项</span><span><kbd>Shift</kbd> + <kbd>← →</kbd> 控件内左右</span><span><kbd>Esc</kbd> 游戏返回 / 暂停</span><span>滚轮模拟旋钮</span></div>
+    </main>
+    <aside class="inspector-panel">
+      <div class="tabs" role="tablist"><button id="tab-widgets" role="tab" aria-selected="true" data-tab="widgets">控件</button><button id="tab-device" role="tab" aria-selected="false" data-tab="device">模拟输入</button><button id="tab-log" role="tab" aria-selected="false" data-tab="log">事件 <span id="logCount">0</span></button></div>
+      <section id="panel-widgets" class="tab-content" role="tabpanel" aria-labelledby="tab-widgets">
+        <div class="section-caption">当前页面的真实 LVGL 控件</div><label class="toggle-row compact"><span>显示隐藏控件</span><input type="checkbox" id="showHidden"></label>
+        <div id="widgets" class="widget-list"><div class="empty">设备启动后显示控件</div></div>
+        <div id="widgetDetail" class="widget-detail hidden"><div class="section-caption">控件属性</div><code id="widgetName"></code><div class="property-grid"><span>位置</span><strong id="widgetPosition"></strong><span>尺寸</span><strong id="widgetSize"></strong><span>状态</span><strong id="widgetState"></strong></div><div id="textEditor"><label for="widgetText">运行时文本</label><textarea id="widgetText" rows="3"></textarea><button id="applyText" class="button primary">应用文本</button><small>只修改当前实例，源码保持不变。</small></div><button id="focusWidget" class="button subtle">定位旋钮焦点</button></div>
+      </section>
+      <section id="panel-device" class="tab-content hidden" role="tabpanel" aria-labelledby="tab-device">
+        <div class="section-caption">硬件状态 · 均为模拟值</div>
+        <label class="range-label" for="battery">电池电量 <strong id="batteryValue">82%</strong></label><input type="range" id="battery" min="0" max="100" value="82">
+        <label class="toggle-row"><span>Wi-Fi 已连接</span><input type="checkbox" id="wifi"></label><label class="toggle-row"><span>BLE 已连接</span><input type="checkbox" id="ble"></label>
+        <label class="toggle-row"><span>USB 充电已接入</span><input type="checkbox" id="charging"></label>
+        <div class="led-diagnostics"><span>灯带 · GPIO17 / 10 × WS2812B</span><strong id="ledFrames">等待输出</strong><div id="ledValues"></div><small>灯效来自原始驱动；网页光晕仅用于展示。</small></div>
+        <div class="section-caption spaced">IMU 倾斜 · 用于体感游戏</div><label class="range-label" for="imuX">左右 <strong id="imuXValue">0.00 g</strong></label><input type="range" id="imuX" min="-0.5" max="0.5" step="0.01" value="0"><label class="range-label" for="imuY">前后 <strong id="imuYValue">0.00 g</strong></label><input type="range" id="imuY" min="-0.5" max="0.5" step="0.01" value="0"><button id="imuReset" class="button subtle">恢复水平</button>
+        <form id="todoForm" class="input-form"><div class="section-caption">注入待办 · 模拟手机下发</div><input id="todoName" placeholder="例如：完成产品原型" aria-label="待办名称" required maxlength="120"><div class="form-row"><input id="todoMinutes" type="number" min="1" max="999" value="25" aria-label="预计分钟"><span>分钟</span><button class="button primary" type="submit">添加</button></div></form>
+        <form id="ideaForm" class="input-form"><div class="section-caption">注入灵感 · 替代语音采集</div><input id="ideaTitle" placeholder="灵感标题" aria-label="灵感标题" required maxlength="60"><textarea id="ideaText" placeholder="输入一段内容，在设备的灵感库中体验阅读和删除。" aria-label="灵感内容" rows="3" required maxlength="700"></textarea><button type="submit" class="button primary">保存并打开灵感库</button></form>
+        <p class="panel-note">流水灯复用原程序，开机、配对、专注、答案生成及游戏会触发对应灯效。扫描和连接 Wi-Fi 演示原界面状态，不建立真实无线连接。</p>
+      </section>
+      <section id="panel-log" class="tab-content hidden" role="tabpanel" aria-labelledby="tab-log"><div class="section-caption">运行事件 <button class="text-button" id="clearLog">清空</button></div><div id="eventLog"></div></section>
+    </aside>
+  </div>
+  <div id="toast" role="status"></div>
+  <script src="reppo.js"></script><script src="app.js"></script>
+</body>
+</html>

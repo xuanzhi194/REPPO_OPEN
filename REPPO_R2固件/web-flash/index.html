@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="REPPO R2 应用固件更新 · ESP32-S3 N16R8" />
+  <title>REPPO R2 应用固件更新</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+</head>
+<body>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+  <div class="overlay" aria-hidden="true"></div>
+
+  <main class="content">
+    <section class="card">
+      <header class="logo">
+        <h1><span>REPPO R2</span> 固件更新</h1>
+        <p>仅适用于已安装兼容引导程序和 R2 分区表的设备</p>
+        <span class="chip-badge">ESP32-S3 · 16MB Flash · 8MB PSRAM</span>
+      </header>
+
+      <ol class="steps">
+        <li>
+          <span class="step-num">1</span>
+          <span>用 <strong>USB 数据线</strong> 连接 REPPO R2 与电脑（请使用 Chrome 或 Edge 浏览器）</span>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <span>关闭占用串口的监视器。新板或分区布局不符时，请先使用 <code>idf.py flash</code> 写入完整启动环境</span>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <span>点击下方按钮，在弹出窗口中选择正确的 <strong>USB 串口</strong>，等待完成即可</span>
+        </li>
+      </ol>
+
+      <div class="flash-area">
+        <esp-web-install-button manifest="firmware/manifest.json">
+          <button slot="activate" type="button" class="install-btn">
+            更新应用固件
+          </button>
+          <span slot="unsupported">请使用电脑上的 Chrome 或 Edge 浏览器打开本页</span>
+          <span slot="not-allowed">请通过 HTTPS 安全链接或 localhost 访问本页</span>
+        </esp-web-install-button>
+        <p class="hint">仅向 0x10000 写入应用镜像。更新期间请保持 USB 连接。</p>
+        <p id="status" class="status-line" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      本地预览需启动 HTTP 服务器；Windows 可双击 <strong>start-server.bat</strong>。
+      <br />请使用 <strong>Chrome</strong> 或 <strong>Edge</strong>；烧录过程中请勿断开 USB。
+    </p>
+  </main>
+
+  <script src="js/particles.js"></script>
+  <script>
+    const statusEl = document.getElementById('status');
+    const installBtn = document.querySelector('esp-web-install-button');
+
+    const activateBtn = document.querySelector('.install-btn');
+    if (activateBtn) {
+      activateBtn.addEventListener('click', () => {
+        statusEl.textContent = '请选择设备串口并确认更新。';
+      });
+    }
+    if (installBtn) {
+      installBtn.addEventListener('install-success', () => {
+        statusEl.textContent = '应用更新完成，可重新上电启动设备。';
+      });
+      installBtn.addEventListener('install-error', () => {
+        statusEl.textContent = '烧录失败，请检查 USB 连接后重试';
+      });
+    }
+  </script>
+  <style>
+    .install-btn {
+      width: 100%;
+      padding: 0.95rem 1.5rem;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #0a0a0a;
+      background: linear-gradient(135deg, #00d9ff 0%, #7ee8ff 100%);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 4px 24px rgba(0, 217, 255, 0.35);
+    }
+    .install-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 28px rgba(0, 217, 255, 0.45);
+    }
+    .install-btn:active {
+      transform: translateY(0);
+    }
+    .footer-note code {
+      font-size: 0.68rem;
+      color: rgba(0, 217, 255, 0.75);
+      background: rgba(0, 217, 255, 0.08);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+    }
+  </style>
+</body>
+</html>

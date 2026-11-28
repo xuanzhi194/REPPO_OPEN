@@ -1,0 +1,40 @@
+# Local development files
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+.vscode/
+.cursor/
+.idea/
+__pycache__/
+*.py[cod]
+.venv/
+
+# Private service configuration
+.env
+.env.*
+!.env.example
+*.key
+*.p12
+*.pfx
+*_secrets.h
+!*.example.h
+
+# Local firmware builds, IDE exports and archives
+/REPPO_R2固件/build/
+/REPPO_R2固件/factory_test/build/
+/REPPO_R2固件/**/sdkconfig.old
+/REPPO_R2固件/tmp/
+/REPPO_R2固件/web-simulator/.build/
+/REPPO_R2固件/web-simulator/dist/
+/REPPO_R2固件/web-simulator.zip
+/REPPO_GUI_LVGL软件/lvgl-simulator/build/
+/REPPO_GUI_LVGL软件/reppo_r1_gui.zip
+
+# Keep legacy proprietary font originals out of the repository.
+/REPPO_GUI_LVGL软件/import/font/AdobeFangsongStdRegular.otf
+/REPPO_GUI_LVGL软件/import/font/arial.ttf
+**/lvgl/src/extra/libs/freetype/arial.ttf
+**/lvgl/src/font/korean.ttf
+**/lvgl/scripts/built_in_font/SimSun.woff
+/REPPO_R2固件/components/lvgl/env_support/cmsis-pack/*.pack

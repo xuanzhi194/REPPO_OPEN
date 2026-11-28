@@ -1,0 +1,10 @@
+# Name,   Type, SubType,  Offset,   Size,  Flags
+# 16MB Flash — 无 OTA 单应用布局
+#   factory  10.9375 MiB (0xAF0000) 主固件；剩余空间见 idf.py build 输出
+#   storage   4 MB  SPIFFS — todo / ebook 等（由 factory 划出 2 MB）
+#   badge     1 MB  FAT    — 小程序蓝牙下发的单张吧唧图
+nvs,      data, nvs,      0x9000,   0x6000
+phy_init, data, phy,      0xf000,   0x1000
+factory,  app,  factory,  0x10000,  0xAF0000
+storage,  data, spiffs,   0xB00000, 0x400000
+badge,    data, fat,      0xF00000, 0x100000

@@ -1,0 +1,8 @@
+.DS_Store
+._*
+
+# Local build output
+lvgl-simulator/build/
+
+# Local archive copy; exceeds GitHub's 100 MB per-file limit.
+reppo_r1_gui.zip
