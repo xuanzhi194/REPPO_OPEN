@@ -1,12 +1,45 @@
-REPPO R2 — Copyright 2026 purazone
+REPPO R2 非商业使用许可
+Copyright 2026 purazone
 
-purazone licenses its original contributions by type:
+欢迎大家复刻、学习和优化 REPPO R2，禁止商用。
 
-  Firmware and independently authored GUI code     Apache-2.0
-  Original GUI artwork and documentation text     CC-BY-4.0
-  Original hardware designs and schematic exports CERN-OHL-W-2.0
+一、适用范围
 
-See LICENSES/README.md for the scope of each grant and LICENSES/ for
-the complete license texts. Third-party material, including NXP GUI
-Guider components and font data, retains its respective license.
-Font attribution and redistribution notices are in LICENSES/fonts/.
+本许可适用于本版本中 purazone 有权授权的原创固件、GUI 代码、美术素材、
+文档和硬件设计，包括原理图与网表。
+
+二、允许的用途
+
+在遵守本许可的前提下，purazone 免费授予你非独占的许可，允许你出于
+非商业目的复制、学习、运行、编译、修改、优化、展示和分享上述内容及其
+修改版，也允许你为非商业目的制作、组装、使用和分享复刻的硬件。
+
+分享原作、修改版或复刻硬件时，请在随附文件或说明中保留 purazone 署名、
+版权声明和本许可。如作了修改，请注明修改内容。
+
+三、禁止商用
+
+本许可禁止以获取商业利益或报酬为目的使用上述原创内容或其修改版。
+禁止的用途包括销售复刻整机、板卡或套件，售卖固件或设计文件，将上述
+内容集成到商业产品中，以及利用上述内容提供收费服务。
+
+四、历史版本与第三方内容
+
+本许可自 2026 年 12 月 12 日起适用于按本许可发布的版本。首版 452eaef
+已授予的权利继续受原条款约束，本许可不追溯限制这些权利。
+第三方代码、字体、图片及其他资源按各自许可执行。法律允许无需授权
+即可行使的权利不受本许可限制。具体范围见 LICENSES/README.md。
+
+REPPO R2 Non-Commercial License — English summary
+
+You may study, copy, run, build, modify and share purazone's original
+software, artwork, documentation and hardware designs, and make and share
+physical replicas, for non-commercial purposes only. Commercial use of
+the originals or modifications is prohibited, including sales of devices,
+kits or firmware, incorporation into commercial products and use in paid
+services. When sharing, retain the purazone attribution, copyright notice
+and this license, and identify any changes.
+
+Rights granted under the licenses of the original release (452eaef)
+remain subject to those terms. Third-party materials retain their own
+licenses. See LICENSES/README.md for details.

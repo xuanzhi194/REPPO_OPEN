@@ -2,7 +2,7 @@
 
 Reppo R2 是一块 ESP32-S3 桌面终端：320×170 横屏，带按压的旋转编码器。固件在 `main`，界面在 `components/ui_custom`。对应的可编辑界面工程位于 [REPPO_GUI_LVGL软件](../REPPO_GUI_LVGL软件/)。
 
-purazone 独立编写的固件代码采用 Apache-2.0。固件编入的 LVGL、GUI Guider 模板及字体各自沿用原许可。[项目授权范围](../LICENSES/README.md) · [字体版权与许可](../LICENSES/fonts/README.md)
+欢迎学习、编译和优化固件。purazone 原创固件代码仅限非商业用途，**禁止商用**。固件编入的 LVGL、GUI Guider 模板及字体各自沿用原许可。[非商业使用许可](../LICENSE) · [授权范围与历史版本](../LICENSES/README.md) · [字体版权与许可](../LICENSES/fonts/README.md)
 
 当前主链路：
 

@@ -2,6 +2,10 @@
 
 **创作团队：purazone**
 
+> **欢迎大家复刻、学习和优化 REPPO R2，禁止商用。**
+>
+> 欢迎自己动手做一台，也欢迎通过 Issues 分享经验、通过 Pull Request 提交改进。purazone 在本版本中提供的原创内容仅限非商业用途，禁止据此销售整机或套件、售卖固件或提供收费服务。[非商业使用许可](./LICENSE) · [适用范围与历史版本](./LICENSES/README.md)
+
 REPPO R2 是一款以 ESP32-S3 为主控的桌面终端。转动或按下旋钮，可以在 320 × 170 的屏幕上操作待办、番茄钟、电子书和体感小游戏。项目包括设备固件、可编辑的 GUI Guider 界面工程，以及 R2 v4 板的原理图和网表。
 
 > **NXP GUI Guider 许可提示**　工程中标有 NXP 专有声明的生成代码、模板及相关组件受《NXP Online Code Hosting Software License Agreement》约束。按该协议，接收或使用相关软件即与 NXP 订立协议，其中的源码分发授权限于协议定义的 Authorized Systems。purazone 原创部分的许可范围见本页末尾。[随附 NXP 协议全文](./REPPO_GUI_LVGL软件/LICENSE.txt) · [第三方文件与适用范围](./docs/licensing.md)
@@ -55,6 +59,6 @@ GUI Guider 设计工程使用 LVGL 8.3.10。固件使用 LVGL 8.3.11，编译的
 
 ## 授权与署名
 
-purazone 的原创固件和独立编写的 GUI 代码采用 **Apache-2.0**，原创图标、插画和教程正文采用 **CC BY 4.0**，自研板的电路设计、网表及原理图采用 **CERN-OHL-W-2.0**。每项许可的具体范围、第三方例外和协议全文见[许可证目录](./LICENSES/README.md)。
+本版本的非商业使用许可涵盖 purazone 原创的固件、GUI 代码、美术、文档和硬件设计。分享原作或改进版时，请保留 purazone 署名和许可声明，并标明所做的修改。首版 `452eaef` 已授予的权利仍按当时的许可执行。[许可全文](./LICENSE) · [授权范围与版本说明](./LICENSES/README.md)
 
 界面字体与点阵的来源和许可随仓库提供。GUI Guider 的专有生成代码及预编译库仍受 NXP 条款约束，公开分发 ESP32-S3 固件或模拟器前需要解决这部分授权。[字体版权与许可](./LICENSES/fonts/README.md) · [第三方分发说明](./docs/licensing.md)
